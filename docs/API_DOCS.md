@@ -1,32 +1,38 @@
-# 📚 API Documentation
+# API Documentation
 
-Base URL: `http://localhost:8081/api`
+Base URL Configuration: `http://localhost:8081/api`
 
-### 🔒 Authentication Endpoints
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| `POST` | `/auth/register` | Register a new user | No |
-| `POST` | `/auth/login` | Login and receive a JWT token | No |
+## Authentication and Authorization
+The API utilizes stateless JWT (JSON Web Token) authentication. Secured endpoints require the inclusion of an `Authorization` header containing a valid Bearer token.
 
-### 📁 Project Endpoints
-*Note: All endpoints below require a valid JWT token in the `Authorization: Bearer <token>` header.*
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/projects` | Create a new project |
-| `GET` | `/projects` | Get all projects for the authenticated user |
-| `GET` | `/projects/{id}` | Get a specific project |
-
-### ✅ Task Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/tasks` | Create a new task within a project |
-| `GET` | `/tasks/project/{projectId}` | Get all tasks for a specific project |
-| `PUT` | `/tasks/{taskId}` | Update a task's status or details |
-| `DELETE` | `/tasks/{taskId}` | Delete a task |
-
-## Authentication Example
-To access secured endpoints, pass the JWT token received from `/auth/login` in the Header:
+**Header Format:**
 ```http
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+Authorization: Bearer <your_jwt_token_here>
 ```
+
+### Authentication Endpoints
+| HTTP Method | Endpoint | Description | Authentication Required |
+|-------------|----------|-------------|-------------------------|
+| `POST` | `/auth/register` | Registers a new user and hashes credentials. | No |
+| `POST` | `/auth/login` | Authenticates credentials and issues a JWT token. | No |
+
+## Resource Endpoints
+
+### Project Management
+All project-related endpoints require Bearer token authentication.
+
+| HTTP Method | Endpoint | Description |
+|-------------|----------|-------------|
+| `POST` | `/projects` | Creates a new project associated with the authenticated user. |
+| `GET` | `/projects` | Retrieves a list of all projects owned by the authenticated user. |
+| `GET` | `/projects/{id}` | Retrieves detailed information for a specific project by its ID. |
+
+### Task Management
+All task-related endpoints require Bearer token authentication.
+
+| HTTP Method | Endpoint | Description |
+|-------------|----------|-------------|
+| `POST` | `/tasks` | Creates a new task and associates it with a specific project ID. |
+| `GET` | `/tasks/project/{projectId}` | Retrieves all tasks associated with a specified project. |
+| `PUT` | `/tasks/{taskId}` | Modifies an existing task's details or completion status. |
+| `DELETE` | `/tasks/{taskId}` | Permanently removes a task from the database. |

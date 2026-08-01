@@ -1,8 +1,8 @@
-# 🗄️ Entity-Relationship (ER) Diagram
+# Entity-Relationship (ER) Architecture
 
-Below is the database schema for the Task Management API. 
+The database architecture is designed to maintain strict referential integrity and normalization. The schema maps entities using Hibernate/JPA to a MySQL backend.
 
-*GitHub automatically renders this diagram using Mermaid.*
+*Note: GitHub natively renders the Mermaid syntax below into a visual diagram.*
 
 ```mermaid
 erDiagram
@@ -31,6 +31,13 @@ erDiagram
     PROJECTS ||--o{ TASKS : "contains"
 ```
 
-## Relationships Explained
-* **One-to-Many (Users ➔ Projects):** A single user can create and manage multiple projects.
-* **One-to-Many (Projects ➔ Tasks):** A single project can contain multiple tasks.
+## Schema Details and Constraints
+1. **USERS Entity:** 
+   - Primary table for authentication.
+   - `password` field stores BCrypt-hashed credentials, not plain text.
+2. **PROJECTS Entity:** 
+   - Contains a Foreign Key (`user_id`) mapping to the `USERS` table.
+   - Utilizes a One-To-Many relationship, indicating a single user serves as the owner of multiple distinct projects.
+3. **TASKS Entity:** 
+   - Contains a Foreign Key (`project_id`) mapping to the `PROJECTS` table.
+   - Utilizes a One-To-Many relationship. Tasks are strictly bound to their parent project. Deletion of a parent project can be configured to cascade delete associated tasks.
